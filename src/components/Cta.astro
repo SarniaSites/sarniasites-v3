@@ -1,0 +1,19 @@
+---
+import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
+import { u, wa, TEL, PHONE } from "../site.config.mjs";
+const { title = "Send us your Facebook page", sub = "We'll use it to build you a free draft. If you don't have one, tell us what you do and we'll start from there." } = Astro.props;
+---
+<section class="cta">
+  <Photo name="town-castle" alt="Castle Cornet and St Peter Port at night, made of blocks, with one green shop on the quay" cls="cta-pic" sizes="100vw" />
+  <div class="wrap cta-in">
+    <h2>{title}</h2>
+    <p class="lead">{sub}</p>
+    <form class="quick" action={u("free-draft")} method="get">
+      <label class="sr" for="fb">Facebook page or website</label>
+      <input id="fb" name="link" placeholder="facebook.com/yourbusiness" autocapitalize="off" autocomplete="off" spellcheck="false" />
+      <button class="btn go">Start my free draft</button>
+    </form>
+    <p class="or"><a href={wa()} target="_blank" rel="noopener"><Icon n="wa" />WhatsApp us</a><a href={`tel:${TEL}`}><Icon n="tel" />{PHONE}</a></p>
+  </div>
+</section>

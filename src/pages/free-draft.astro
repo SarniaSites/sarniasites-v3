@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro"; import Hero from "../components/Hero.astro"; import Form from "../components/Form.astro"; import Photo from "../components/Photo.astro";
+import { u } from "../site.config.mjs";
+---
+<Base title="Get a free website draft | Sarnia Sites" desc="Send us your business name and Facebook page and we'll build you a free working draft of your website." bar={false}>
+  <Hero photo="sunset" pos="50% 40%" title="Get a free draft" sub="Tell us about your business and we'll build you a working website to look at." />
+  <section class="sec"><div class="wrap form-grid">
+    <Form kind="Free draft" />
+    <aside><div class="shot" style="aspect-ratio:1;margin-bottom:32px"><Photo name="step-shop" alt="A green block shop on the quay with its lights on" sizes="(max-width: 999px) 92vw, 32vw" max={1200} blocks /></div><h2 style="font-size:32px">What you'll get</h2><ul class="ticks"><li>A private link to a working site, usually within 3 working days</li><li>Your own photos, reviews and services on it</li><li>A fixed price in writing if you want to go ahead</li></ul><p style="margin-top:22px">If you don't like it, there's nothing to pay, and we delete the draft and your details.</p></aside>
+  </div></section>
+</Base>

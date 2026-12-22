@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro"; import Hero from "../components/Hero.astro"; import Photo from "../components/Photo.astro"; import Cta from "../components/Cta.astro";
+import { WORK } from "../content.mjs";
+import before from "../shots/roof-before.webp"; import after from "../shots/roof-after.webp";
+---
+<Base title="Our work | Sarnia Sites" desc="Websites we've built for Guernsey businesses and charities. See each one on a computer and on a phone.">
+  <Hero photo="castle-day" pos="50% 60%" title="Our work" sub="Websites we've built for businesses and charities in Guernsey. Scroll through them here, or open the real thing." />
+  {Object.entries(WORK).map(([id, w]) => <section class="case" id={id} style={`--bg:${w.bg};--fg:${w.fg}`}><div class="wrap">
+    <div class="case-top"><div><h2>{w.name}</h2><p class="lead">{w.text}</p></div><div class="btns"><div class="seg" data-dev role="group" aria-label="Screen size"><button type="button" aria-pressed="true" value="d">Computer</button><button type="button" aria-pressed="false" value="p">Phone</button></div><a class="btn" href={w.url} target="_blank" rel="noopener">Visit the site</a></div></div>
+    <div class="stage2" data-stage="d"><div class="bw"><div class="bw-bar"><i></i><i></i><i></i><span>{w.host}</span></div><div class="bw-view" tabindex="0" role="region" aria-label={`${w.name} home page, scrollable`}><Photo name={`${id}-tall`} alt={`The ${w.name} website on a computer`} sizes="(max-width: 1560px) 92vw, 1430px" max={1440} q={78} /></div></div><div class="ph"><Photo name={`${id}-phone`} alt={`The ${w.name} website on a phone`} sizes="330px" max={800} q={80} /></div></div>
+  </div></section>)}
+  <section class="sec"><div class="wrap duo">
+    <div class="text"><h2>We can use the photos you already have</h2><p class="lead">Most businesses have years of good photos on Facebook. We go through them and use the best ones.</p><p>A before and after like this one gets a slider people can drag. If you haven't got any photos, we can come out and take some.</p></div>
+    <div class="compare" data-compare><img src={after.src} width={after.width} height={after.height} alt="The roof after cleaning" loading="lazy" /><img class="before" src={before.src} width={before.width} height={before.height} alt="The roof before, covered in moss" loading="lazy" /><input type="range" min="0" max="100" value="50" aria-label="Compare before and after" /><i></i><span class="l">Before</span><span class="rr">After</span></div>
+  </div></section>
+  <Cta />
+</Base>

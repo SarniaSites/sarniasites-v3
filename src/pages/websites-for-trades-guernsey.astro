@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro"; import Hero from "../components/Hero.astro"; import Faq from "../components/Faq.astro"; import Cta from "../components/Cta.astro"; import { u } from "../site.config.mjs"; import { WORK } from "../content.mjs";
+---
+<Base title="Websites for Guernsey tradespeople | Sarnia Sites" desc="Websites for Guernsey plumbers, roofers, electricians, gardeners, cleaners and other trades, built from your Facebook page. See a free draft first.">
+  <Hero photo="roofer" pos="50% 60%" title="Websites for Guernsey tradespeople" sub="We build it from your Facebook page, and you see a free draft before you pay anything." />
+  <section class="sec"><div class="wrap"><article class="read">
+    <h2>What a trade website needs</h2><ul><li><strong>A button to ring you.</strong> It sits at the top on every phone, so nobody has to hunt for your number.</li><li><strong>A quick quote form.</strong> It asks for what you need to price the job and lands in your inbox.</li><li><strong>Your best work.</strong> Before and after photos show people what they're paying for.</li><li><strong>Where you work.</strong> We list the parishes you cover, so local searches find you.</li><li><strong>What customers say.</strong> Your reviews and Facebook recommendations go on the page.</li></ul>
+    <h2>Built from your Facebook page</h2><p>You don't need to write anything. We gather your photos, posts, reviews and services from your Facebook page, put together a free draft, and send you a private link to look at on your phone. If you'd rather talk it through, we'll sit down with you and plan the design together.</p>
+    <h2>One we made earlier</h2><p><a href={WORK.easyreach.url}>Easy Reach Property Care</a> is a Guernsey window cleaning and property care business. Their site leads with the services people search for, has a quote form, and makes it easy to call from a phone. There's more on our <a href={u("work")}>work page</a>.</p>
+    <h2>It belongs to you</h2><p>Your domain is registered to you, your site runs on free Cloudflare hosting in your name, and you pay once for the build. See <a href={u("website-cost-guernsey")}>what a website costs in Guernsey</a> for the full breakdown.</p>
+    <h2>Who we build for</h2><p>Window cleaners, roofers, plumbers, electricians, gardeners, decorators, tree surgeons, mechanics, cleaners, locksmiths, dog groomers and cake makers. If your trade isn't on that list, ask us anyway.</p>
+  </article></div></section>
+  <Faq keys={["facebook", "google", "quotes", "own"]} />
+  <Cta />
+</Base>

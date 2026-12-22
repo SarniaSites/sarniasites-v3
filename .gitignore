@@ -1,0 +1,5 @@
+node_modules
+.astro
+dist
+stills-out
+.DS_Store

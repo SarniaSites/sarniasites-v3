@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro"; import Hero from "../components/Hero.astro"; import Faq from "../components/Faq.astro"; import Cta from "../components/Cta.astro"; import { u } from "../site.config.mjs";
+---
+<Base title="How much does a website cost in Guernsey? | Sarnia Sites" desc="What a website costs in Guernsey: one fixed price for the build, free hosting, and about £10 to £40 a year for the domain.">
+  <Hero photo="marina" pos="50% 50%" title="How much does a website cost in Guernsey?" sub="One fixed price for the build, then only your domain each year. Here's what you pay for and why." />
+  <section class="sec"><div class="wrap"><article class="read">
+    <h2>The short answer</h2><p>With us you pay one fixed price for the build, agreed in writing before any work starts. Hosting is free, and your domain costs about £10 to £40 a year, paid straight to the registrar in your name. There are no monthly fees.</p>
+    <h2>What you pay for</h2><ul><li><strong>The build.</strong> Design, writing, photos laid out properly, and set-up on Cloudflare in your name. One fixed quote.</li><li><strong>Hosting.</strong> Free. Your site runs on a Cloudflare account that belongs to you.</li><li><strong>Your domain.</strong> About £10 a year for a .com, or £30 to £40 for a .gg. Registered to you.</li><li><strong>Changes later.</strong> New words or photos are quick and cheap. For new pages we send you a price first.</li></ul>
+    <h2>Why some websites cost you every month</h2><p>Plenty of agencies keep your website on their own account and charge a monthly fee to keep it online. Website builders like Wix and Squarespace work on a subscription too, so the bill keeps coming for as long as the site is up. If you stop paying, the site goes.</p><p>We do it the other way round. The code sits in a repository under your business name, the hosting is on a free account in your name, and the domain is registered to you.</p>
+    <h2>What changes the price of the build</h2><ul><li>How many pages you need. Most small businesses do well with one good page or a handful.</li><li>Whether you already have photos and words. If not, we can work from your Facebook page and write the first draft for you.</li><li>Extras like a booking or quote form, a gallery, or a menu you can update.</li><li>Whether you'd like us to come out and take photos or a short video. That's priced per visit.</li></ul>
+    <h2>How to get a price</h2><p>Ask for a <a href={u("free-draft")}>free draft</a>. We build a working version of your site first, you look at it on your phone, and then we give you one fixed price. You can also see our <a href={u("pricing")}>prices page</a> or <a href={u("contact")}>message us</a>.</p>
+  </article></div></section>
+  <Faq keys={["monthly", "gg", "before", "change"]} />
+  <Cta title="Get a price for yours" sub="Send us your Facebook page or tell us what you do. The quote and the draft are both free." />
+</Base>

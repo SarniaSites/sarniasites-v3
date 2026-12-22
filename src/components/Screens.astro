@@ -1,0 +1,9 @@
+---
+import Photo from "./Photo.astro";
+import { WORK } from "../content.mjs";
+const { id } = Astro.props, w = WORK[id];
+---
+<div class="screens">
+  <div class="bw"><div class="bw-bar"><i></i><i></i><i></i><span>{w.host}</span></div><div class="bw-view"><Photo name={`${id}-tall`} alt={`The ${w.name} website on a computer`} sizes="(max-width: 999px) 92vw, 60vw" max={1440} q={78} /></div></div>
+  <div class="ph"><Photo name={`${id}-phone`} alt={`The ${w.name} website on a phone`} sizes="(max-width: 999px) 60vw, 20vw" max={800} q={80} /></div>
+</div>

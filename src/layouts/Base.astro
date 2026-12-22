@@ -1,0 +1,56 @@
+---
+import "@fontsource-variable/host-grotesk/index.css";
+import "../styles/site.css";
+import Mark from "../components/Mark.astro";
+import Icon from "../components/Icon.astro";
+import { SITE, u, wa, TEL, PHONE, MAIL } from "../site.config.mjs";
+const { title, desc, bar = true, light = false } = Astro.props;
+const NAV = [["work", "Work"], ["how-it-works", "How it works"], ["pricing", "Prices"], ["about", "About"], ["contact", "Contact"]];
+const here = Astro.url.pathname, on = (s) => here.replace(/\/$/, "").endsWith("/" + s);
+const canon = new URL(here, Astro.site).href, og = new URL(`${SITE.base.replace(/\/$/, "")}/og.jpg`, Astro.site).href, b = SITE.base.replace(/\/$/, "");
+const ld = { "@context": "https://schema.org", "@type": "ProfessionalService", name: "Sarnia Sites", description: "Website design and build for Guernsey businesses.", url: Astro.site.href, telephone: TEL, email: MAIL, image: og, areaServed: "Guernsey", address: { "@type": "PostalAddress", addressLocality: "St Peter Port", addressCountry: "GG" }, openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "19:00" }, sameAs: ["https://instagram.com/sarniasites", "https://facebook.com/sarniasites"] };
+---
+<!doctype html>
+<html lang="en-GB" data-base={u()}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    {SITE.draft && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canon} />
+    <meta name="theme-color" content="#0b0d0b" />
+    <link rel="icon" href={`${b}/favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${b}/icon-192.png`} />
+    <meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:url" content={canon} /><meta property="og:image" content={og} /><meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class:list={["top", light && "solid"]} data-top>
+      <div class="wrap top-in">
+        <a class="logo" href={u()} aria-label="Sarnia Sites home"><Mark /><span>Sarnia Sites</span></a>
+        <nav class="nav" aria-label="Main">{NAV.map(([s, l]) => <a href={u(s)} aria-current={on(s) ? "page" : null}>{l}</a>)}</nav>
+        <a class="btn go small top-go" href={u("free-draft")}>Free draft</a>
+        <a class="top-ic" href={`tel:${TEL}`} aria-label={`Call ${PHONE}`}><Icon n="tel" /></a>
+        <button class="burger" data-burger aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i><i></i></button>
+      </div>
+    </header>
+    <div class="menu" id="menu" inert>
+      <nav class="wrap" aria-label="Menu">{[...NAV, ["faq", "Questions"], ["free-draft", "Free draft"]].map(([s, l], i) => <a href={u(s)} style={`--i:${i}`} aria-current={on(s) ? "page" : null}>{l}</a>)}<p><a href={wa()}>WhatsApp</a><a href={`tel:${TEL}`}>{PHONE}</a></p></nav>
+    </div>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <div class="foot-a"><a class="logo" href={u()} aria-label="Sarnia Sites home"><Mark size={52} /></a><p>Websites for Guernsey businesses, built by Toby and Tom.</p></div>
+        <nav aria-label="Pages"><h2>Pages</h2>{[...NAV, ["faq", "Questions"], ["free-draft", "Free draft"]].map(([s, l]) => <a href={u(s)}>{l}</a>)}</nav>
+        <nav aria-label="Guides"><h2>Guides</h2><a href={u("website-cost-guernsey")}>What a website costs in Guernsey</a><a href={u("websites-for-trades-guernsey")}>Websites for tradespeople</a><a href={SITE.login}>Client login</a></nav>
+        <div><h2>Contact</h2><a href={wa()} target="_blank" rel="noopener">WhatsApp</a><a href={`tel:${TEL}`}>{PHONE}</a><a href={`mailto:${MAIL}`}>{MAIL}</a><a href="https://instagram.com/sarniasites" rel="noopener">Instagram</a><a href="https://facebook.com/sarniasites" rel="noopener">Facebook</a><p>Monday to Saturday, 9am to 7pm</p></div>
+      </div>
+      <div class="wrap foot-b"><p>© 2026 Sarnia Sites, Bailiwick of Guernsey</p><p><a href={u("privacy")}>Privacy</a><a href={u("terms")}>Terms</a><a href="https://www.openstreetmap.org/copyright" rel="noopener">Town map © OpenStreetMap contributors</a></p></div>
+    </footer>
+    {bar && <div class="bar" data-bar><a class="btn go" href={wa()}><Icon n="wa" />WhatsApp us</a><a class="btn white" href={u("free-draft")}>Free draft</a></div>}
+    <script>import "../scripts/site.js";</script>
+  </body>
+</html>

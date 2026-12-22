@@ -1,0 +1,5 @@
+---
+import { skyline as s } from "../skyline.mjs";
+const { cls = "", over = false } = Astro.props;
+---
+<div class:list={["skyline", over && "sky-over", cls]} aria-hidden="true"><svg viewBox={`0 0 ${s.w} ${s.h}`} width={s.w} height={s.h}><path d={s.d} /></svg></div>

@@ -1,0 +1,8 @@
+---
+import Base from "../layouts/Base.astro"; import Hero from "../components/Hero.astro"; import Faq from "../components/Faq.astro"; import Cta from "../components/Cta.astro"; import { FAQ } from "../content.mjs";
+---
+<Base title="Website questions answered | Sarnia Sites" desc="Who owns the website, what it costs, how long it takes and what we need from you. Straight answers from Sarnia Sites in Guernsey.">
+  <Hero photo="castle-air" pos="45% 50%" title="Questions" sky="var(--mist)" sub="If yours isn't here, message us and we'll answer it." />
+  <Faq keys={Object.keys(FAQ)} title="What people ask us" />
+  <Cta />
+</Base>

@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro"; import Hero from "../components/Hero.astro"; import Form from "../components/Form.astro"; import Photo from "../components/Photo.astro";
+import { wa, TEL, PHONE, MAIL } from "../site.config.mjs";
+---
+<Base title="Contact | Sarnia Sites" desc="WhatsApp, call or email Sarnia Sites, website designers in Guernsey." bar={false}>
+  <Hero photo="lighthouse" pos="36% 50%" title="Contact us" sub="WhatsApp is the quickest way to reach us." />
+  <section class="sec"><div class="wrap form-grid rev">
+    <div class="ways"><a href={wa()} target="_blank" rel="noopener"><span>WhatsApp</span><strong>{PHONE}</strong></a><a href={`tel:${TEL}`}><span>Call or text</span><strong>{PHONE}</strong></a><a href={`mailto:${MAIL}`}><span>Email</span><strong>{MAIL}</strong></a><p>Monday to Saturday, 9am to 7pm. We reply to emails within a working day.</p></div>
+    <Form kind="Message" />
+  </div></section>
+  <section class="isle"><div class="wrap split"><h2>We're in St&nbsp;Peter&nbsp;Port</h2><p class="lead">We can come to you anywhere on the island. This is Town made out of blocks, from the real map. The green shop is yours.</p></div><Photo name="town-day" alt="St Peter Port, its harbours and Castle Cornet, modelled in white blocks" sizes="(max-width: 900px) 900px, 100vw" q={82} /></section>
+</Base>

@@ -1,0 +1,1 @@
+var e=`sarnia`,t=()=>{try{return JSON.parse(sessionStorage.getItem(e))||{}}catch{return{}}},n=n=>{let r={...t(),...n};try{sessionStorage.setItem(e,JSON.stringify(r))}catch{}`name`in n&&document.dispatchEvent(new CustomEvent(`name`,{detail:n.name}))},r=()=>{try{sessionStorage.removeItem(e)}catch{}};export{n,t as r,r as t};

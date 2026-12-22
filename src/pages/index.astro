@@ -1,0 +1,73 @@
+---
+import { getImage } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Photo from "../components/Photo.astro";
+import Screens from "../components/Screens.astro";
+import Skyline from "../components/Skyline.astro";
+import Cta from "../components/Cta.astro";
+import { WORK, REVIEW } from "../content.mjs";
+import { LOOKS, COLOURS } from "../scripts/builder.js";
+import { u, wa } from "../site.config.mjs";
+const pics = import.meta.glob("../photos/*.jpg", { eager: true });
+const url = async (n, w) => (await getImage({ src: pics[`../photos/${n}.jpg`].default, width: w, format: "webp", quality: 70 })).src;
+const TRADES = await Promise.all([
+  ["Roofer", "roofer", "Roofing and roof repairs in Guernsey", "Get a quote", ["New roofs", "Repairs", "Gutters"]],
+  ["Plumber", "plumber", "Plumbing and heating in Guernsey", "Get a quote", ["Leaks", "Boilers", "Bathrooms"]],
+  ["Electrician", "electrician", "Electrical work for homes and shops in Guernsey", "Get a quote", ["Rewiring", "Lighting", "Testing"]],
+  ["Decorator", "decorator", "Painting and decorating in Guernsey", "Get a quote", ["Inside", "Outside", "Wallpaper"]],
+  ["Gardener", "gardener", "Garden care and landscaping in Guernsey", "Get a quote", ["Hedges", "Lawns", "Planting"]],
+  ["Café", "cafe", "Coffee, breakfast and lunch in Guernsey", "See the menu", ["Menu", "Opening hours", "Find us"]],
+  ["Salon", "salon", "Hair and beauty in Guernsey", "Book now", ["Cuts", "Colour", "Treatments"]],
+  ["Groomer", "groomer", "Dog grooming in Guernsey", "Book now", ["Full groom", "Bath and brush", "Puppies"]],
+].map(async ([name, p, line, cta, serve]) => ({ name, line, cta, serve, big: await url(p, 1200), small: await url(p, 640), thumb: await url(p, 240) })));
+const A = WORK.easyreach, B = WORK["world-aid-walk"], C = WORK["island-counselling"];
+---
+<Base title="Sarnia Sites | Websites for Guernsey businesses" desc="We design and build websites for Guernsey businesses. One fixed price, no monthly fees, and the website is yours.">
+  <section class="story" data-story data-step="0">
+    <div class="stage">
+      <div class="scene" data-scene aria-hidden="true"></div>
+      <div class="open"><div class="wrap">
+        <h1><span><b style="--d:60ms">Websites,</b> </span><span><b style="--d:150ms">built in</b> </span><span><b style="--d:240ms">Guernsey<i class="dot"></i></b></span></h1>
+        <div class="open-row late"><p class="lead">We design and build websites for local businesses. You pay one fixed price and the site is yours.</p><div class="btns"><a class="btn go" href={u("free-draft")}>Get a free draft</a><a class="btn line" href="#work">See our work</a></div></div>
+      </div></div>
+      <h2 class="sr">How it works</h2>
+      <ol class="steps">
+        <li class="step"><Photo name="step-plot" alt="An empty plot marked out on the quay" sizes="(max-width: 999px) 92vw, 30vw" max={1200} /><div class="pips" aria-hidden="true"><i></i><i></i><i></i></div><h3>Message us</h3><p class="lead">Send your Facebook page, or tell us what you do.</p><div class="btns"><a class="btn" href={wa()} target="_blank" rel="noopener">WhatsApp us</a></div></li>
+        <li class="step"><Photo name="step-shop" alt="A finished shop on the same plot, lit up at night" sizes="(max-width: 999px) 92vw, 30vw" max={1200} /><div class="pips" aria-hidden="true"><i></i><i></i><i></i></div><h3>See a draft</h3><p class="lead">We send you a link to a working site, usually within 3 working days.</p><label class="f"><span>Put your name on the sign</span><input data-sign maxlength="28" placeholder="Your business" autocomplete="organization" /></label></li>
+        <li class="step"><Photo name="step-open" alt="The shop open in the morning, with customers walking in" sizes="(max-width: 999px) 92vw, 30vw" max={1200} /><div class="pips" aria-hidden="true"><i></i><i></i><i></i></div><h3>Go live</h3><p class="lead">Tell us what to change, then we put it on your own domain.</p><div class="btns"><a class="btn go" href={u("how-it-works")}>How it works</a></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap deck-head head"><h2>Recent work</h2><p>They're all live, so have a look around them.</p></div>
+    <article class="panel" style={`--bg:${A.bg};--fg:${A.fg};--roll:-34%`}><div class="wrap panel-in"><div><h3>{A.name}</h3><p class="lead">{A.text}</p><a class="btn" href={A.url} target="_blank" rel="noopener">Visit {A.host}</a></div><Screens id="easyreach" /></div></article>
+    <article class="panel flip" style={`--bg:${B.bg};--fg:${B.fg};--roll:-34%`}><div class="wrap panel-in"><div><h3>{B.name}</h3><p class="lead">{B.text}</p><a class="btn" href={B.url} target="_blank" rel="noopener">Visit {B.host}</a></div><Screens id="world-aid-walk" /></div></article>
+    <article class="quote"><div class="wrap quote-in"><figure><svg class="qm" viewBox="0 0 7 4" aria-hidden="true"><path d="M1 0h2v1H2v1h1v2H0V1h1zM5 0h2v1H6v1h1v2H4V1h1z" /></svg><blockquote>{REVIEW.text}</blockquote><figcaption>{REVIEW.by}<a href={C.url} target="_blank" rel="noopener">See their site</a></figcaption></figure><div class="ph"><Photo name="island-counselling-phone" alt="The Island Counselling website on a phone" sizes="300px" max={800} /></div></div></article>
+  </section>
+
+  <section class="try" data-try>
+    <script is:inline type="application/json" data-trades-json set:html={JSON.stringify(TRADES)} />
+    <div class="wrap try-in">
+      <div class="ctrl">
+        <div class="try-top"><h2>See your business on a website</h2><p class="lead">This is a quick mock-up. The free draft we send you is a full site you can click through.</p></div>
+        <label class="f"><span>Business name</span><input data-name maxlength="28" placeholder="Your business" autocomplete="organization" /></label>
+        <fieldset><legend>What you do</legend><div class="trades" data-trades>{TRADES.map((t) => <button type="button"><img src={t.thumb} alt="" width="240" height="208" loading="lazy" />{t.name}</button>)}</div></fieldset>
+        <div class="pair"><fieldset><legend>Look</legend><div class="seg" data-looks>{LOOKS.map((l) => <button type="button">{l}</button>)}</div></fieldset><fieldset><legend>Colour</legend><div class="sw" data-colours>{COLOURS.map(([n, c]) => <button type="button" style={`--c:${c}`} aria-label={n}></button>)}</div></fieldset></div>
+        <div><a class="btn" href={u("free-draft")} data-use>Get this as a free draft</a></div>
+      </div>
+      <div class="view" aria-hidden="true"><div class="bw"><div class="bw-bar"><i></i><i></i><i></i><span data-host>yourbusiness.gg</span></div><div class="bw-view"><div class="site" data-site></div></div></div><div class="ph"><div class="site" data-site data-phone></div></div></div>
+    </div>
+  </section>
+
+  <section class="own"><Photo name="surf" q={52} cls="cover" pos="50% 60%" />
+    <div class="wrap own-in"><h2>One price, and the website is yours</h2><div><p class="big">We agree a fixed price in writing before we start. Hosting is free and there's nothing monthly to pay us. Your domain is £10 to £40 a year, and you buy it in your own name.</p><div class="btns"><a class="btn go" href={u("pricing")}>See prices</a></div></div></div>
+    <Skyline />
+  </section>
+
+  <section class="sec"><div class="wrap duo wide-pic">
+    <div class="text"><h2>We're Toby and Tom</h2><p class="lead">We're two students from Guernsey. Between us we know computer science and business management, and we build every site ourselves.</p><p>When you message us you're talking to one of the people who will make it. We can come and meet you, take photos of your work, or sit down and plan the site with you.</p><div class="btns"><a class="btn" href={u("about")}>About us</a></div></div>
+    <div class="shot r32"><Photo name="havelet" alt="St Peter Port seen from Havelet Bay" sizes="(max-width: 999px) 100vw, 56vw" pos="60% 40%" blocks /></div>
+  </div></section>
+  <Cta />
+</Base>

@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro"; import Hero from "../components/Hero.astro"; import Photo from "../components/Photo.astro"; import Cta from "../components/Cta.astro"; import Faq from "../components/Faq.astro";
+const STEPS = [
+  ["step-plot", "An empty plot marked out on the quay in St Peter Port", "Send us a message", ["WhatsApp, call or fill in the form. Tell us what you do and send your Facebook page if you have one.", "If you'd rather talk it through, we can meet up and plan the site together."]],
+  ["step-build", "A shop being put together out of small blocks", "We build a draft", ["We gather your photos, reviews and services and build a working version of the site. You get a private link, usually within 3 working days.", "The draft is free. We don't ask for card details."]],
+  ["step-shop", "The finished shop at night with its lights on", "You tell us what to change", ["Open it on your phone and send us anything you'd like different, such as a photo, the wording or a missing service.", "We give you a fixed price in writing, and we keep going until you're happy with it."]],
+  ["step-open", "The shop open in the morning with customers walking in", "It goes live in your name", ["We help you set up a free Cloudflare account, connect your domain and put the site on it.", "You keep the logins for everything."]],
+];
+---
+<Base title="How we build your website | Sarnia Sites" desc="How we build your website, from the first message to going live on your own domain in Guernsey.">
+  <Hero photo="hanois" pos="52% 60%" title="How it works" sub="What happens between your first message and the site going live." />
+  <section class="sec"><div class="wrap walk" data-walk>
+    <div class="walk-pics" aria-hidden="true">{STEPS.map(([p], i) => <Photo name={p} cls={i ? "" : "now"} sizes="46vw" max={1200} q={82} />)}</div>
+    <ol>{STEPS.map(([p, alt, t, b], i) => <li data-i={i}><div class="shot"><Photo name={p} alt={alt} sizes="92vw" max={1200} q={80} /></div><h2>{t}</h2>{b.map((x) => <p>{x}</p>)}</li>)}</ol>
+  </div></section>
+  <section class="sec dark"><div class="wrap split"><h2>What's in your name</h2><dl class="names">
+    <div><dt>Your domain</dt><dd>The address people type in, like yourbusiness.gg. You register it and renew it.</dd></div>
+    <div><dt>Your hosting</dt><dd>A free Cloudflare account, which is where the website runs. It comes with the padlock (SSL).</dd></div>
+    <div><dt>Your code</dt><dd>The website itself, in your own repository. Every change is recorded, so we can go back if something's wrong, and anyone you like can work on it.</dd></div>
+  </dl></div></section>
+  <Faq keys={["long", "photos", "cloudflare", "change", "google"]} />
+  <Cta />
+</Base>

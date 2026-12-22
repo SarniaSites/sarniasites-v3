@@ -1,0 +1,10 @@
+---
+import { FAQ } from "../content.mjs";
+const { keys, title = "Questions" } = Astro.props;
+const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: keys.map((k) => ({ "@type": "Question", name: FAQ[k][0], acceptedAnswer: { "@type": "Answer", text: FAQ[k][1] } })) };
+---
+<section class="sec mist"><div class="wrap split">
+  <h2>{title}</h2>
+  <div class="faq">{keys.map((k) => <details name="faq"><summary>{FAQ[k][0]}<i aria-hidden="true"></i></summary><p>{FAQ[k][1]}</p></details>)}</div>
+</div></section>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
