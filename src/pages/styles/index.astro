@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro"; import { NAMES } from "../../looks.
 const b = SITE.base.replace(/\/$/, "");
 ---
 <Base light bar={false} title="Pick a style | Sarnia Sites" desc="Four home page styles for Sarnia Sites.">
-  <section class="wrap" style="padding-block:130px var(--pad)"><h1 style="font-size:clamp(44px,6vw,92px)">Pick a style</h1><p class="lead" style="margin:18px 0 44px;max-width:34em">Tap one to open it. The bar at the bottom of each page switches between them.</p>
+  <section class="wrap" style="padding-block:130px var(--pad)"><h1 style="font-size:clamp(44px,6vw,92px)">Pick a style</h1><p class="lead" style="margin:18px 0 44px;max-width:34em">Tap one to open it. The bar at the top of each page switches between them.</p>
     <div class="picks">{[1, 2, 3, 4].map((n) => <a href={u(`styles/${n}`)}><img src={`${b}/styles-${n}.jpg`} width="1440" height="900" alt={`The top of style ${n}`} /><h2>{n}. {NAMES[n][0]}</h2><p>{NAMES[n][1]}</p></a>)}</div></section>
 </Base>
 <style>.picks{display:grid;gap:44px 28px}.picks a{text-decoration:none}.picks img{width:100%;background:var(--mist)}.picks h2{font-size:clamp(28px,2.8vw,42px);margin:18px 0 8px}.picks p{color:var(--soft)}@media(min-width:800px){.picks{grid-template-columns:1fr 1fr}}</style>
