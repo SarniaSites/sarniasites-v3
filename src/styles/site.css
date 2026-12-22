@@ -122,7 +122,7 @@ h3 { font-size: clamp(28px, 3vw, 44px); }
   .panel-in { grid-template-columns: minmax(300px, 4fr) 8fr; align-items: center; gap: 72px; min-height: 100svh; padding-block: 90px; } .panel .screens { padding-bottom: 46px; } .panel .ph { bottom: 0; }
   .panel.flip .panel-in { grid-template-columns: 8fr minmax(300px, 4fr); } .panel.flip .screens { order: -1; } 
 }
-@supports (animation-timeline: --panel) { @media (min-width: 700px) and (prefers-reduced-motion: no-preference) { .panel .bw-view img { animation: roll linear both; animation-timeline: --panel; animation-range: contain 0% exit 40%; } } }
+/* the scroll-through on client sites is in pages/index.astro, because the CSS minifier breaks animation-timeline */
 @keyframes roll { to { transform: translateY(var(--roll, -38%)); } }
 .quote { padding-block: var(--pad); background: var(--mist); } .quote-in { display: grid; gap: 48px; } .quote blockquote { font-size: clamp(27px, 3.5vw, 54px); line-height: 1.12; letter-spacing: -.035em; font-weight: 580; text-wrap: pretty; } .quote figcaption { margin-top: 28px; font-weight: 600; } .quote figcaption a { font-weight: 400; margin-left: 14px; text-underline-offset: 3px; }
 .qm { width: 76px; margin-bottom: 26px; fill: var(--green); } .quote .ph { width: min(64%, 280px); }

@@ -39,6 +39,7 @@ const A = WORK.easyreach, B = WORK["world-aid-walk"], C = WORK["island-counselli
     </div>
   </section>
 
+  <style is:inline>@supports (animation-timeline: --panel) { @media (min-width: 700px) and (prefers-reduced-motion: no-preference) { .panel .bw-view img { animation-name: roll; animation-duration: 1ms; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --panel; animation-range: entry 96% exit 75%; } } }</style>
   <section id="work">
     <div class="wrap deck-head head"><h2>Recent work</h2><p>They're all live, so have a look around them.</p></div>
     <article class="panel" style={`--bg:${A.bg};--fg:${A.fg};--roll:-34%`}><div class="wrap panel-in"><div><h3>{A.name}</h3><p class="lead">{A.text}</p><a class="btn" href={A.url} target="_blank" rel="noopener">Visit {A.host}</a></div><Screens id="easyreach" /></div></article>

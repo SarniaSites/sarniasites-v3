@@ -5,7 +5,7 @@ import { PRICES } from "../content.mjs"; import { u } from "../site.config.mjs";
 <Base title="Website prices in Guernsey | Sarnia Sites" desc="What a website costs in Guernsey. One fixed quote, free hosting, no monthly fees, and a domain for about £10 to £40 a year.">
   <Hero photo="town" pos="40% 55%" title="Prices" sub="You get one fixed quote for the website. There are no monthly fees." />
   <section class="sec"><div class="wrap"><h2 class="sr">What you pay for</h2><dl class="rows">{PRICES.map(([a, b, c]) => <div><dt>{a}</dt><dd><strong>{b}</strong><p>{c}</p></dd></div>)}</dl><div class="btns" style="margin-top:12px"><a class="btn" href={u("contact")}>Get a quote</a></div></div></section>
-  <section class="dom"><div class="wrap split"><div><h2>Is your web address taken?</h2><p class="lead">Type your business name to see which addresses are already in use.</p></div><div>
+  <section class="dom"><div class="wrap split"><div><h2>Check your web address</h2><p class="lead">Type your business name to see which addresses are already in use.</p></div><div>
     <form data-domain style="margin-top:0"><label class="sr" for="dq">Business name</label><input id="dq" name="q" placeholder="yourbusiness" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="50" /><button class="btn">Check</button></form>
     <ul data-out aria-live="polite" style="margin-top:26px">{["gg", "com", "co.uk"].map((t) => <li><span>yourbusiness<b>.{t}</b></span><em></em></li>)}</ul>
     <p class="fine">This looks up whether the address is switched on. We'll confirm it with the registrar before you buy it.</p>
