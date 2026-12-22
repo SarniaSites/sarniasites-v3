@@ -4,7 +4,7 @@ import Skyline from "./Skyline.astro";
 const { photo, pos, title, sub, sky } = Astro.props;
 ---
 <section class="hero" data-hero style={sky && `--sky:${sky}`}>
-  <Photo name={photo} pos={pos} eager q={56} cls="cover settle" />
+  <Photo name={photo} pos={pos} eager q={50} max={1700} cls="cover settle" />
   <div class="wrap hero-in"><h1 class="up">{title}</h1>{sub && <p class="lead up" style="--d:90ms" set:html={sub} />}</div>
   <Skyline />
 </section>
