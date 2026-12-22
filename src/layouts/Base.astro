@@ -4,7 +4,7 @@ import "../styles/site.css";
 import Mark from "../components/Mark.astro";
 import Icon from "../components/Icon.astro";
 import { SITE, u, wa, TEL, PHONE, MAIL } from "../site.config.mjs";
-const { title, desc, bar = true, light = false } = Astro.props;
+const { title, desc, bar = true, light = false, look = 0 } = Astro.props;
 const NAV = [["work", "Work"], ["how-it-works", "How it works"], ["pricing", "Prices"], ["about", "About"], ["contact", "Contact"]];
 const here = Astro.url.pathname, on = (s) => here.replace(/\/$/, "").endsWith("/" + s);
 const canon = new URL(here, Astro.site).href, og = new URL(`${SITE.base.replace(/\/$/, "")}/og.jpg`, Astro.site).href, b = SITE.base.replace(/\/$/, "");
@@ -26,12 +26,13 @@ const ld = { "@context": "https://schema.org", "@type": "ProfessionalService", n
     <script is:inline>document.documentElement.classList.add("js")</script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
   </head>
-  <body>
+  <body class={look ? `look l${look}` : null}>
     <a class="skip" href="#main">Skip to content</a>
     <header class:list={["top", light && "solid"]} data-top>
       <div class="wrap top-in">
         <a class="logo" href={u()} aria-label="Sarnia Sites home"><Mark /><span>Sarnia Sites</span></a>
         <nav class="nav" aria-label="Main">{NAV.map(([s, l]) => <a href={u(s)} aria-current={on(s) ? "page" : null}>{l}</a>)}</nav>
+        {look > 0 && <a class="btn small tel-btn" href={`tel:${TEL}`}><Icon n="tel" />{PHONE}</a>}
         <a class="btn go small top-go" href={u("free-draft")}>Free draft</a>
         <a class="top-ic" href={`tel:${TEL}`} aria-label={`Call ${PHONE}`}><Icon n="tel" /></a>
         <button class="burger" data-burger aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i><i></i></button>
@@ -50,6 +51,7 @@ const ld = { "@context": "https://schema.org", "@type": "ProfessionalService", n
       </div>
       <div class="wrap foot-b"><p>© 2026 Sarnia Sites, Bailiwick of Guernsey</p><p><a href={u("privacy")}>Privacy</a><a href={u("terms")}>Terms</a><a href="https://www.openstreetmap.org/copyright" rel="noopener">Town map © OpenStreetMap contributors</a></p></div>
     </footer>
+    {look > 0 && <nav class="switch" aria-label="Styles to choose from"><a href={u("styles")}>All</a>{[1, 2, 3, 4].map((n) => <a href={u(`styles/${n}`)} aria-current={n === look ? "page" : null}>Style {n}</a>)}</nav>}
     {bar && <div class="bar" data-bar><a class="btn go" href={wa()}><Icon n="wa" />WhatsApp us</a><a class="btn white" href={u("free-draft")}>Free draft</a></div>}
     <script>import "../scripts/site.js";</script>
   </body>

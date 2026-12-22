@@ -1,0 +1,1 @@
+var e=[...document.querySelectorAll(`[data-wall] .t:has(.pic + .pic)`)],t=0;matchMedia(`(prefers-reduced-motion: reduce)`).matches||setInterval(()=>{if(document.hidden||scrollY>innerHeight)return;let n=e[t++%e.length];n.classList.toggle(`b`),n.animate([{clipPath:`inset(0 0 100% 0)`},{clipPath:`inset(0)`}],{duration:380,easing:`steps(4)`})},2600);

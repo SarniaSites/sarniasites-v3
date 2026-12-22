@@ -1,0 +1,13 @@
+---
+// Contact block used by the styles: ways to reach us on one side, the Facebook link form on the other.
+import Photo from "./Photo.astro"; import Icon from "./Icon.astro";
+import { u, wa, TEL, PHONE, MAIL } from "../site.config.mjs";
+const { photo = "castle-night", pos = "50% 60%", title = "Get a free draft" } = Astro.props;
+---
+<section class="talk"><Photo name={photo} pos={pos} cls="cover" q={62} max={2400} alt="" />
+  <div class="wrap talk-in">
+    <div class="talk-a"><h2>{title}</h2><p class="lead">Send us your Facebook page and we'll build the first version from it. If you don't have one, just message us.</p>
+      <form class="quick" action={u("free-draft")} method="get"><label class="sr" for="fb">Facebook page or website</label><input id="fb" name="link" placeholder="facebook.com/yourbusiness" autocapitalize="off" autocomplete="off" spellcheck="false" /><button class="btn go">Start my free draft</button></form></div>
+    <div class="talk-b"><a href={wa()} target="_blank" rel="noopener"><Icon n="wa" /><b>WhatsApp</b><span>Send us a message</span></a><a href={`tel:${TEL}`}><Icon n="tel" /><b>{PHONE}</b><span>Monday to Saturday, 9am to 7pm</span></a><a href={u("contact")}><b>{MAIL}</b><span>Or come and meet us in Guernsey</span></a></div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro"; import Photo from "../../components/Photo.astro"; import Screens from "../../components/Screens.astro"; import Talk from "../../components/Talk.astro"; import Domain from "../../components/Domain.astro";
+import { ASK, DO, SITES, STEPS, TRADES } from "../../looks.mjs"; import { WORK, REVIEW } from "../../content.mjs"; import { u, wa } from "../../site.config.mjs";
+import "../../styles/looks.css";
+import "@fontsource-variable/figtree/index.css";
+---
+<Base look={3} bar={false} light title="Style 3, Shopfront | Sarnia Sites" desc="A home page style for Sarnia Sites.">
+  <section class="h3a"><div class="shot"><Photo name="shop-counter" cls="cover" eager q={74} max={2600} sizes="(max-width: 999px) 150vw, 70vw" alt="A customer smiling at a counter, with the Easy Reach website open on a tablet" /></div>
+    <div class="cut"><h1>We build websites for local businesses</h1><p class="lead">We're Toby and Tom, from Guernsey. Send us your Facebook page and we'll make you a free draft.</p><div class="btns"><a class="btn go" href={u("free-draft")}>Get a free draft</a><a class="btn soft" href={u("work")}>See our work</a></div></div></section>
+  <section class="wrap facts">{ASK.map(([q, a, p]) => <a href={u(p)}><b>{q}</b>{a}</a>)}</section>
+  <section style="padding-top:var(--pad)"><div class="wrap head"><h2>Sites we've built</h2><a class="go-to" href={u("work")}>See all our work</a></div><div class="slide" tabindex="0" role="group" aria-label="Sites we've built">{SITES.map((s) => <a href={WORK[s.id].url} target="_blank" rel="noopener"><div class="shot"><Photo name={s.img} alt={s.alt} pos={s.pos} cls="cover" sizes="(max-width: 1020px) 84vw, 860px" max={1700} q={76} /></div><h3>{WORK[s.id].name}</h3><p>{s.kind}</p></a>)}</div></section>
+  <section class="sec"><div class="wrap pairs">{DO.filter((d) => d.p !== "work").map((d) => <div><div class="shot"><Photo name={d.img} alt={d.alt} pos={d.pos} cls="cover" sizes="(max-width: 899px) 92vw, 56vw" max={1700} /></div><div><h3>{d.t}</h3><p class="lead">{d.d}</p><a class="btn soft" href={u(d.p)}>{d.l}</a></div></div>)}</div></section>
+  <section class="two"><Domain /><div class="shot"><Photo name="joiner" cls="cover" alt="A joiner planing a piece of wood" sizes="(max-width: 999px) 100vw, 50vw" max={1700} pos="70% 50%" /></div></section>
+  <section class="sec"><div class="wrap said"><figure><blockquote>{REVIEW.text}</blockquote><p>{REVIEW.by}</p></figure><div class="shot"><Photo name="laptop-cafe" cls="cover" pos="50% 60%" alt="The Island Counselling website on a laptop" sizes="(max-width: 999px) 92vw, 40vw" max={1200} /></div></div></section>
+  <section class="sec mist"><div class="wrap duo wide-pic"><div class="text"><h2>We're Toby and Tom</h2><p class="lead">We're two students from Guernsey, and we build every site ourselves. When you message us, you're talking to one of the people who will make it.</p><div class="btns"><a class="btn" href={u("about")}>About us</a></div></div><div class="shot r32"><Photo name="havelet" alt="St Peter Port seen from Havelet Bay" sizes="(max-width: 999px) 100vw, 56vw" pos="60% 40%" /></div></div></section>
+  <Talk photo="castle-day" pos="40% 40%" />
+</Base>

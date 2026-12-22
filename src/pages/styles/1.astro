@@ -1,0 +1,20 @@
+---
+import Base from "../../layouts/Base.astro"; import Photo from "../../components/Photo.astro"; import Screens from "../../components/Screens.astro"; import Talk from "../../components/Talk.astro"; import Domain from "../../components/Domain.astro";
+import { ASK, DO, SITES, STEPS, TRADES } from "../../looks.mjs"; import { WORK, REVIEW } from "../../content.mjs"; import { u, wa } from "../../site.config.mjs";
+import "../../styles/looks.css";
+import "@fontsource-variable/schibsted-grotesk/index.css";
+---
+<Base look={1} bar={false} title="Style 1, After hours | Sarnia Sites" desc="A home page style for Sarnia Sites.">
+  <section class="h1a" data-hero>
+    <Photo name="desk-off" cls="cover" eager q={66} max={2800} sizes="(max-width: 999px) 320vw, 110vw" alt="" /><Photo name="desk-night" cls="cover on" eager q={74} max={2800} sizes="(max-width: 999px) 320vw, 110vw" alt="A desk at night with the Easy Reach website on a laptop and the World Aid Walk website on the screen next to it" />
+    <div class="wrap"><h1><span>Websites for</span><span>Guernsey</span><span>businesses<i class="dot"></i></span></h1><p class="lead">We design it, build it and put it online. You see a free draft before you pay anything.</p><div class="btns"><a class="btn go" href={u("free-draft")}>Get a free draft</a><a class="btn line" href={u("work")}>See our work</a></div></div>
+  </section>
+  <section class="ask"><ul class="wrap">{ASK.map(([q, a, p]) => <li><a href={u(p)}><b>{q}</b><span>{a}</span></a></li>)}</ul></section>
+  <section class="sec"><div class="wrap"><div class="head"><h2>Recent work</h2><a class="go-to" href={u("work")}>See all our work</a></div>
+    <div class="rail">{SITES.map((s) => <article><div class="shot"><Photo name={s.img} alt={s.alt} pos={s.pos} cls="cover" sizes="(max-width: 799px) 92vw, 32vw" max={1700} q={76} /></div><h3>{WORK[s.id].name}</h3><p>{WORK[s.id].text}</p><a class="go-to" href={WORK[s.id].url} target="_blank" rel="noopener">Visit the site</a></article>)}</div></div></section>
+  <section class="band"><figure class="wrap"><blockquote>{REVIEW.text}</blockquote><p>{REVIEW.by}</p></figure></section>
+  <section class="sec"><div class="wrap"><div class="head"><h2>What we do</h2></div><div class="tiles">{DO.map((d) => <article class="tile"><Photo name={d.img} alt={d.alt} pos={d.pos} cls="cover" sizes="(max-width: 899px) 92vw, 48vw" max={1700} /><div><h3>{d.t}</h3><p>{d.d}</p><a class="go-to" href={u(d.p)}>{d.l}</a></div></article>)}</div></div></section>
+  <section class="wide"><Photo name="roofer" cls="cover" pos="60% 40%" alt="A roofer at work" /><div class="wrap"><h2>One fixed price, agreed first</h2><p class="lead">It covers the design, the build and setting it all up. Hosting is free. Your domain is £10 to £40 a year, and you pay the registrar for it.</p><div class="btns"><a class="btn go" href={u("pricing")}>See prices</a><a class="btn line" href={u("websites-for-trades-guernsey")}>Websites for trades</a></div></div></section>
+  <section class="sec"><div class="wrap duo wide-pic"><div class="text"><h2>We're Toby and Tom</h2><p class="lead">We're two students from Guernsey, and we build every site ourselves. When you message us, you're talking to one of the people who will make it.</p><div class="btns"><a class="btn" href={u("about")}>About us</a></div></div><div class="shot r32"><Photo name="havelet" alt="St Peter Port seen from Havelet Bay" sizes="(max-width: 999px) 100vw, 56vw" pos="60% 40%" /></div></div></section>
+  <Talk photo="castle-night" />
+</Base>

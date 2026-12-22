@@ -1,0 +1,26 @@
+---
+import Base from "../../layouts/Base.astro"; import Photo from "../../components/Photo.astro"; import Screens from "../../components/Screens.astro"; import Talk from "../../components/Talk.astro"; import Domain from "../../components/Domain.astro";
+import { ASK, DO, SITES, STEPS, TRADES } from "../../looks.mjs"; import { WORK, REVIEW } from "../../content.mjs"; import { u, wa } from "../../site.config.mjs";
+import "../../styles/looks.css";
+const W = [["a1", "phone-grass", "26% 50%", "World Aid Walk", "work", "castle-day", "World Aid Walk website on a phone"], ["a2", "roofer", "50% 40%", "Trades", "websites-for-trades-guernsey", "plumber", "A roofer"], ["a3", "salon", "50% 40%", "Salons", "free-draft", "", "A hair salon"], ["a4", "video", "50% 76%", "Photos and video", "how-it-works", "", "Someone filming the sea"], ["a5", "marina", "50% 50%", "About us", "about", "street", "St Peter Port marina from above"], ["a6 hide", "cafe", "50% 50%", "Cafés", "free-draft", "", "A café"], ["a7", "laptop-cafe", "50% 62%", "Island Counselling", "work", "laptop-window", "Island Counselling website on a laptop"]];
+const A = WORK.easyreach, B = WORK["world-aid-walk"], C = WORK["island-counselling"];
+---
+<Base look={4} bar={false} title="Style 4, Blocks | Sarnia Sites" desc="A home page style for Sarnia Sites.">
+  <section class="wall" data-hero data-wall>
+    <div class="say"><h1>Websites for Guernsey</h1><p class="lead">Designed, built and put online by Toby and Tom. You see a free draft first.</p></div>
+    {W.map(([c, p, pos, label, to, second, alt], i) => <a class:list={["t", c, c === "a1" && "big", c === "a7" && "long"]} href={u(to)} style={`--i:${i}`}><Photo name={p} pos={pos} alt={alt} cls="cover" eager={i < 3} sizes={c === "a1" || c === "a7" ? "(max-width: 999px) 50vw, 34vw" : "(max-width: 999px) 25vw, 17vw"} max={1700} />{second && !["a1", "a7"].includes(c) && <Photo name={second} cls="cover" eager sizes="(max-width: 999px) 25vw, 17vw" max={800} />}<b>{label}</b></a>)}
+    <a class="key" href={u("free-draft")} style="--i:7">Get a free draft</a>
+  </section>
+  <section class="sec"><div class="wrap"><div class="head"><h2>Recent work</h2><a class="go-to" href={u("work")}>See all our work</a></div></div>
+    <div class="quilt"><div class="x2 k"><Photo name="desk-night" pos="78% 40%" cls="cover" alt="Two client websites on a desk at night" sizes="(max-width: 999px) 100vw, 50vw" max={2400} /></div><div style={`background:${A.bg}`}><h3>{A.name}</h3><p>{A.text}</p><a class="go-to" href={A.url} target="_blank" rel="noopener">Visit the site</a></div><div><Photo name="phone-path" pos="50% 48%" cls="cover" alt="The Easy Reach website on a phone" sizes="(max-width: 999px) 100vw, 25vw" max={1200} /></div>
+      <div style={`background:${B.bg};color:#fff`}><h3>{B.name}</h3><p>{B.text}</p><a class="go-to" href={B.url} target="_blank" rel="noopener">Visit the site</a></div><div class="x2"><Photo name="laptop-window" pos="62% 50%" cls="cover" alt="The World Aid Walk website on a laptop" sizes="(max-width: 999px) 100vw, 50vw" max={1700} /></div><div style={`background:${C.bg};color:#fff`}><h3>{C.name}</h3><p>{C.text}</p><a class="go-to" href={C.url} target="_blank" rel="noopener">Visit the site</a></div></div></section>
+  <section><div class="wrap head"><h2>What do you do?</h2><a class="go-to" href={u("websites-for-trades-guernsey")}>Websites for trades</a></div><div class="trade-row">{TRADES.map(([n, p, pos]) => <a href={u("free-draft")}><Photo name={p} pos={pos} alt="" cls="cover" sizes="(max-width: 899px) 50vw, 25vw" max={800} /><b>{n}</b></a>)}</div></section>
+  <section class="quilt"><div class="g x2"><h2>One fixed price</h2><p class="lead">Hosting is free and there's nothing monthly to pay us. Your domain is £10 to £40 a year.</p><a class="go-to" href={u("pricing")}>See prices</a></div><div class="k x2"><h2>Free draft first</h2><p class="lead">We build a working draft, usually within 3 working days. If you don't like it, there's nothing to pay.</p><a class="go-to" href={u("how-it-works")}>How it works</a></div></section>
+  <section class="sec"><div class="wrap said"><figure><blockquote>{REVIEW.text}</blockquote><p>{REVIEW.by}</p></figure><div class="shot" style="border-radius:0"><Photo name="laptop-cafe" cls="cover" pos="50% 60%" alt="The Island Counselling website on a laptop" sizes="(max-width: 999px) 92vw, 40vw" max={1200} /></div></div></section>
+  <section class="two"><div class="shot"><Photo name="street" cls="cover" alt="A street in St Peter Port" sizes="(max-width: 999px) 100vw, 50vw" max={1700} pos="50% 60%" /></div><div class="quilt" style="display:block"><div class="m" style="min-height:100%"><h2>We're Toby and Tom</h2><p class="lead">Two students from Guernsey. We build every site ourselves, and we can come and meet you.</p><a class="go-to" href={u("about")}>About us</a></div></div></section>
+  <Talk photo="sunset" pos="50% 40%" />
+</Base>
+<script>
+  const t = [...document.querySelectorAll("[data-wall] .t:has(.pic + .pic)")]; let n = 0;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { if (document.hidden || scrollY > innerHeight) return; const e = t[n++ % t.length]; e.classList.toggle("b"); e.animate([{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0)" }], { duration: 380, easing: "steps(4)" }); }, 2600);
+</script>

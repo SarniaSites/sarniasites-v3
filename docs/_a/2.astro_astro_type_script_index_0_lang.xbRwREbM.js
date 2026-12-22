@@ -1,0 +1,1 @@
+var e=[...document.querySelectorAll(`[data-hand] .pic`)],t=0;matchMedia(`(prefers-reduced-motion: reduce)`).matches||setInterval(()=>{document.hidden||scrollY>innerHeight||(t=(t+1)%e.length,e.forEach((e,n)=>n&&e.classList.toggle(`now`,n===t)))},3400);

@@ -1,11 +1,11 @@
 ---
 import { getImage } from "astro:assets";
 const { name, alt = "", sizes = "100vw", eager = false, pos = "50% 50%", cls = "", blocks = false, max = 2400, q = 70 } = Astro.props;
-const all = import.meta.glob("../{photos,stills,shots}/*.{jpg,webp}", { eager: true });
+const all = import.meta.glob("../{photos,stills,shots,scenes}/*.{jpg,webp}", { eager: true });
 const hit = Object.entries(all).find(([k]) => k.replace(/^.*\//, "").replace(/\.\w+$/, "") === name);
 if (!hit) throw new Error(`No picture called ${name}`);
 const src = hit[1].default;
-const widths = [480, 800, 1200, 1700, 2400].filter((w) => w <= Math.min(max, src.width));
+const widths = [480, 800, 1200, 1700, 2400, 2800].filter((w) => w <= Math.min(max, src.width));
 if (!widths.length) widths.push(src.width);
 const im = await getImage({ src, widths, format: "webp", quality: q, width: widths.at(-1) });
 const small = im.srcSet.values[Math.min(1, im.srcSet.values.length - 1)]?.url ?? im.src;

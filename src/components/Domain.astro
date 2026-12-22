@@ -1,0 +1,7 @@
+---
+const { title = "Is your name free?" } = Astro.props;
+---
+<div class="dom"><h2>{title}</h2><p class="lead">Type your business name to see which web addresses are taken.</p>
+  <form data-domain><label class="sr" for="dq">Business name</label><input id="dq" name="q" placeholder="yourbusiness" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="50" /><button class="btn">Check</button></form>
+  <ul data-out aria-live="polite">{["gg", "com", "co.uk"].map((t) => <li><span>yourbusiness<b>.{t}</b></span><em></em></li>)}</ul>
+</div>
